@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grito Labs | Multi-Channel Marketing Attribution Suite</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="logo-text">
+                    <h2>Grito Labs</h2>
+                    <span>Attribution Suite</span>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#overview" class="menu-item active" id="btn-menu-overview">
+                    <i class="fa-solid fa-house"></i> Overview Dashboard
+                </a>
+                <a href="#attribution" class="menu-item" id="btn-menu-attribution">
+                    <i class="fa-solid fa-circle-nodes"></i> Attribution Models
+                </a>
+                <a href="#transition" class="menu-item" id="btn-menu-transition">
+                    <i class="fa-solid fa-square-poll-horizontal"></i> Transition Matrix
+                </a>
+                <a href="#insights" class="menu-item" id="btn-menu-insights">
+                    <i class="fa-solid fa-lightbulb"></i> Strategic Insights
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <span class="user-badge"><i class="fa-solid fa-user-tie"></i> Analyst Workspace</span>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h1>Multi-Channel Marketing Analytics</h1>
+                    <p class="subtitle">Evaluate customer acquisition journeys and optimize digital ad spend</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-badge"><i class="fa-regular fa-calendar"></i> June 2026 (30 Days)</div>
+                </div>
+            </header>
+
+            <!-- Overview Section -->
+            <section id="overview-section" class="dashboard-section active">
+                <!-- Blended Overview Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card purple-glow">
+                        <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Users Analyzed</span>
+                            <h3 id="kpi-users">0</h3>
+                        </div>
+                    </div>
+                    <div class="kpi-card cyan-glow">
+                        <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Conversions</span>
+                            <h3 id="kpi-conversions">0</h3>
+                        </div>
+                    </div>
+                    <div class="kpi-card emerald-glow">
+                        <div class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Attributed Revenue</span>
+                            <h3 id="kpi-revenue">₹0.00</h3>
+                        </div>
+                    </div>
+                    <div class="kpi-card amber-glow">
+                        <div class="kpi-icon"><i class="fa-solid fa-credit-card"></i></div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Total Ad Spend</span>
+                            <h3 id="kpi-spend">₹0.00</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attribution Model Selector Header -->
+                <div class="section-card selector-card">
+                    <div class="selector-header">
+                        <h3><i class="fa-solid fa-filter"></i> Select Attribution Methodology</h3>
+                        <p>Toggle models to recalculate conversions, ROAS, and CAC dynamically</p>
+                    </div>
+                    <div class="model-buttons">
+                        <button class="model-btn active" data-model="markov">
+                            <span class="btn-title">Markov Chain</span>
+                            <span class="btn-desc">Data-Driven (Removal Effect)</span>
+                        </button>
+                        <button class="model-btn" data-model="lta">
+                            <span class="btn-title">Last Touch</span>
+                            <span class="btn-desc">100% to Final Closer</span>
+                        </button>
+                        <button class="model-btn" data-model="fta">
+                            <span class="btn-title">First Touch</span>
+                            <span class="btn-desc">100% to Channel Initiator</span>
+                        </button>
+                        <button class="model-btn" data-model="linear">
+                            <span class="btn-title">Linear</span>
+                            <span class="btn-desc">Equal Split Across Journey</span>
+                        </button>
+                        <button class="model-btn" data-model="ushaped">
+                            <span class="btn-title">Position-Based (U-Shaped)</span>
+                            <span class="btn-desc">40% First/Last, 20% Middle</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Performance Breakdown & Charts -->
+                <div class="dashboard-grid">
+                    <!-- ROI Table -->
+                    <div class="section-card table-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-table-list"></i> Channel Performance Analysis</h3>
+                            <span class="active-model-tag" id="active-model-display">Model: Markov Chain</span>
+                        </div>
+                        <div class="table-wrapper">
+                            <table id="performance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Channel</th>
+                                        <th>Spend</th>
+                                        <th>Impressions</th>
+                                        <th>Clicks</th>
+                                        <th>CTR</th>
+                                        <th>Conversions</th>
+                                        <th>Revenue</th>
+                                        <th>CAC</th>
+                                        <th>ROAS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="dashboard-grid two-columns">
+                    <div class="section-card chart-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-bar"></i> Conversions Attribution Comparison</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="conversionsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="section-card chart-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-column"></i> Attributed ROAS by Paid Channel</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="roasChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Strategic Insights Section -->
+            <section id="insights-section" class="dashboard-section">
+                <div class="section-card insights-container">
+                    <div class="insights-header">
+                        <h2><i class="fa-solid fa-lightbulb"></i> Marketing Optimization & Budget Reallocation Strategy</h2>
+                        <p>Data-backed findings comparing Last-Touch (LTA) and Markov Chain Data-Driven models</p>
+                    </div>
+
+                    <div class="insights-grid">
+                        <div class="insight-box danger-border">
+                            <div class="box-icon text-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h3>The Last-Touch Attribution Flaw</h3>
+                            <p>Under <strong>Last-Touch Attribution (LTA)</strong>, <em>Paid Social</em> appears to have <strong>0% ROI (₹0 Revenue, 0 Conversions)</strong>, making it seem like a completely wasted ad spend of ₹11,95,053.43. Similarly, Organic Search and Referral receive zero credit, while Direct and Email are heavily over-credited because they are closing-oriented touchpoints.</p>
+                        </div>
+
+                        <div class="insight-box success-border">
+                            <div class="box-icon text-green"><i class="fa-solid fa-diagram-project"></i></div>
+                            <h3>The Data-Driven Truth (Markov Chains)</h3>
+                            <p>Our <strong>Markov Chain Matrix Solver</strong> reveals that <em>Paid Social</em> has a high <strong>Removal Effect (0.244)</strong>. It is actually responsible for initiating conversions that are eventually closed by Direct or Email. Without Paid Social, overall conversions would drop by ~24%. Under this model, Paid Social achieves a positive <strong>1.17x ROAS</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="reallocation-strategy-card">
+                        <h3><i class="fa-solid fa-coins"></i> Quantitative Budget Reallocation Plan</h3>
+                        <p>We propose a budget shifting strategy from underperforming campaigns to high-assist campaigns:</p>
+                        <div class="plan-steps">
+                            <div class="plan-step">
+                                <div class="step-num">01</div>
+                                <div class="step-detail">
+                                    <h4>Reduce Paid Search Spend by 25% (-₹4,42,992.25)</h4>
+                                    <p>Paid Search has an LTA-inflated CAC (₹17,544.25). Shifting money away from low-conversion, high-intent keywords that duplicate organic search results minimizes waste.</p>
+                                </div>
+                            </div>
+                            <div class="plan-step">
+                                <div class="step-num">02</div>
+                                <div class="step-detail">
+                                    <h4>Reallocate Budget to Paid Social (+₹4,42,992.25)</h4>
+                                    <p>Shifting these funds to top-of-funnel Paid Social campaigns increases the inflow of new user journeys, feeding the organic and email conversion pipelines.</p>
+                                </div>
+                            </div>
+                            <div class="plan-step">
+                                <div class="step-num">03</div>
+                                <div class="step-detail">
+                                    <h4>Expected Outcomes</h4>
+                                    <ul>
+                                        <li>Increase in overall conversion volume by <strong>~11.4%</strong> at identical total marketing budget.</li>
+                                        <li>Reduction in blended CAC from <strong>₹3,380.54</strong> to <strong>₹3,032.10</strong>.</li>
+                                        <li>Increase in Blended ROAS from <strong>3.26x</strong> to <strong>3.55x</strong>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transition Section -->
+            <section id="transition-section" class="dashboard-section">
+                <div class="section-card insights-container">
+                    <div class="insights-header">
+                        <h2><i class="fa-solid fa-square-poll-horizontal"></i> Customer Journey Transition Matrix Heatmap</h2>
+                        <p>First-order Markov Chain transition probabilities showing the likelihood of moving between channel states</p>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="transition-matrix-table" class="heatmap-table">
+                            <!-- Generated dynamically in JS -->
+                        </table>
+                    </div>
+                    <div class="matrix-footnote" style="margin-top: 24px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; padding: 16px; background: rgba(255,255,255,0.02); border-radius: 8px; border-left: 3px solid var(--color-indigo);">
+                        <p><strong>How to read this matrix:</strong> Each row represents a <em>source state</em>, and each column represents a <em>destination state</em>. The cells represent the probability of transitioning from row to column. High-probability transitions are highlighted in deep indigo/violet colors. For instance, observe how <strong>Paid Social -> Email</strong> serves as a key feeder path for lead generation.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script imports -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

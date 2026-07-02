@@ -1,0 +1,302 @@
+const ATTRIBUTION_DATA = {
+  "summary": {
+    "total_users": 7500,
+    "total_conversions": 913,
+    "conversion_rate": 0.12173333333333333,
+    "total_revenue": 10057157.03,
+    "total_spend": 3086436.33,
+    "overall_roas": 3.2585013765697863
+  },
+  "channels": [
+    {
+      "channel": "Direct",
+      "spend": 0.0,
+      "impressions": 96008,
+      "clicks": 6128,
+      "ctr": 0.06382801433213899,
+      "cpc": 0.0,
+      "fta_conversions": 83.0,
+      "fta_revenue": 1009792.9900000002,
+      "fta_cac": 0.0,
+      "fta_roas": 0.0,
+      "lta_conversions": 432.0,
+      "lta_revenue": 5234975.370000004,
+      "lta_cac": 0.0,
+      "lta_roas": 0.0,
+      "linear_conversions": 213.83333333333405,
+      "linear_revenue": 2590188.931666668,
+      "linear_cac": 0.0,
+      "linear_roas": 0.0,
+      "ushaped_conversions": 231.30000000000098,
+      "ushaped_revenue": 2803067.0309999976,
+      "ushaped_cac": 0.0,
+      "ushaped_roas": 0.0,
+      "markov_conversions": 257.00163293558745,
+      "markov_revenue": 2831003.044249313,
+      "markov_cac": 0.0,
+      "markov_roas": 0.0,
+      "markov_removal_effect": 0.5248133514998935
+    },
+    {
+      "channel": "Email",
+      "spend": 119413.89,
+      "impressions": 297542,
+      "clicks": 29657,
+      "ctr": 0.09967332342996955,
+      "cpc": 4.02649930876353,
+      "fta_conversions": 0.0,
+      "fta_revenue": 0.0,
+      "fta_cac": 0.0,
+      "fta_roas": 0.0,
+      "lta_conversions": 380.0,
+      "lta_revenue": 3841605.3799999976,
+      "lta_cac": 314.24707894736844,
+      "lta_roas": 32.17050696531197,
+      "linear_conversions": 153.91666666666654,
+      "linear_revenue": 1549626.0908333333,
+      "linear_cac": 775.8346940985388,
+      "linear_roas": 12.97693334362806,
+      "ushaped_conversions": 172.10000000000062,
+      "ushaped_revenue": 1737165.4579999996,
+      "ushaped_cac": 693.8633933759418,
+      "ushaped_roas": 14.547432111959502,
+      "markov_conversions": 203.8186058740467,
+      "markov_revenue": 2245165.0875257044,
+      "markov_cac": 585.8831655133287,
+      "markov_roas": 18.801540486837037,
+      "markov_removal_effect": 0.416210295728368
+    },
+    {
+      "channel": "Organic Search",
+      "spend": 0.0,
+      "impressions": 171557,
+      "clicks": 4413,
+      "ctr": 0.02572322901426348,
+      "cpc": 0.0,
+      "fta_conversions": 189.0,
+      "fta_revenue": 1847633.1000000008,
+      "fta_cac": 0.0,
+      "fta_roas": 0.0,
+      "lta_conversions": 0.0,
+      "lta_revenue": 0.0,
+      "lta_cac": 0.0,
+      "lta_roas": 0.0,
+      "linear_conversions": 140.66666666666634,
+      "linear_revenue": 1476969.2899999989,
+      "linear_cac": 0.0,
+      "linear_roas": 0.0,
+      "ushaped_conversions": 122.20000000000063,
+      "ushaped_revenue": 1255708.194,
+      "ushaped_cac": 0.0,
+      "ushaped_roas": 0.0,
+      "markov_conversions": 150.5072640890637,
+      "markov_revenue": 1657913.679188821,
+      "markov_cac": 0.0,
+      "markov_roas": 0.0,
+      "markov_removal_effect": 0.3073452132946485
+    },
+    {
+      "channel": "Paid Search",
+      "spend": 1771969.01,
+      "impressions": 384603,
+      "clicks": 14714,
+      "ctr": 0.038257631895747046,
+      "cpc": 120.42741674595624,
+      "fta_conversions": 176.0,
+      "fta_revenue": 2044793.6100000003,
+      "fta_cac": 10068.005738636364,
+      "fta_roas": 1.1539669139021795,
+      "lta_conversions": 101.0,
+      "lta_revenue": 980576.2799999997,
+      "lta_cac": 17544.247623762378,
+      "lta_roas": 0.5533822964544959,
+      "linear_conversions": 184.58333333333405,
+      "linear_revenue": 2075276.3825000015,
+      "linear_cac": 9599.832108352108,
+      "linear_roas": 1.1711696823072553,
+      "ushaped_conversions": 162.4000000000002,
+      "ushaped_revenue": 1811171.0799999987,
+      "ushaped_cac": 10911.139224137918,
+      "ushaped_roas": 1.0221234512447814,
+      "markov_conversions": 131.39497074118884,
+      "markov_revenue": 1447382.0960530029,
+      "markov_cac": 13485.820652072603,
+      "markov_roas": 0.8168213371028441,
+      "markov_removal_effect": 0.26831671914783795
+    },
+    {
+      "channel": "Paid Social",
+      "spend": 1195053.43,
+      "impressions": 907408,
+      "clicks": 18555,
+      "ctr": 0.02044835399291168,
+      "cpc": 64.40600538938291,
+      "fta_conversions": 380.0,
+      "fta_revenue": 4060188.7399999993,
+      "fta_cac": 3144.8774473684207,
+      "fta_roas": 3.397495574737608,
+      "lta_conversions": 0.0,
+      "lta_revenue": 0.0,
+      "lta_cac": 0.0,
+      "lta_roas": 0.0,
+      "linear_conversions": 157.9999999999999,
+      "linear_revenue": 1673321.378333334,
+      "linear_cac": 7563.629303797474,
+      "linear_roas": 1.400206330802577,
+      "ushaped_conversions": 170.80000000000067,
+      "ushaped_revenue": 1816030.5749999993,
+      "ushaped_cac": 6996.799941451963,
+      "ushaped_roas": 1.5196229134290669,
+      "markov_conversions": 159.22628563464048,
+      "markov_revenue": 1753958.1138348437,
+      "markov_cac": 7505.377803902059,
+      "markov_roas": 1.4676817536391187,
+      "markov_removal_effect": 0.3251499986840113
+    },
+    {
+      "channel": "Referral",
+      "spend": 0.0,
+      "impressions": 103961,
+      "clicks": 1481,
+      "ctr": 0.014245726762920711,
+      "cpc": 0.0,
+      "fta_conversions": 85.0,
+      "fta_revenue": 1094748.5899999996,
+      "fta_cac": 0.0,
+      "fta_roas": 0.0,
+      "lta_conversions": 0.0,
+      "lta_revenue": 0.0,
+      "lta_cac": 0.0,
+      "lta_roas": 0.0,
+      "linear_conversions": 62.00000000000016,
+      "linear_revenue": 691774.9566666669,
+      "linear_cac": 0.0,
+      "linear_roas": 0.0,
+      "ushaped_conversions": 54.200000000000045,
+      "ushaped_revenue": 634014.692,
+      "ushaped_cac": 0.0,
+      "ushaped_roas": 0.0,
+      "markov_conversions": 11.051240725472727,
+      "markov_revenue": 121735.00914831362,
+      "markov_cac": 0.0,
+      "markov_roas": 0.0,
+      "markov_removal_effect": 0.02256732230499514
+    }
+  ],
+  "path_lengths": [
+    {
+      "path_length": 1,
+      "count": 83
+    },
+    {
+      "path_length": 2,
+      "count": 288
+    },
+    {
+      "path_length": 3,
+      "count": 467
+    },
+    {
+      "path_length": 4,
+      "count": 75
+    }
+  ],
+  "top_paths": [
+    {
+      "path": "Paid Social -> Email",
+      "count": 113
+    },
+    {
+      "path": "Paid Social -> Organic Search -> Email",
+      "count": 104
+    },
+    {
+      "path": "Organic Search -> Referral -> Paid Search",
+      "count": 101
+    },
+    {
+      "path": "Paid Search -> Paid Search -> Direct",
+      "count": 89
+    },
+    {
+      "path": "Organic Search -> Email",
+      "count": 88
+    }
+  ],
+  "transition_matrix": {
+    "Start": {
+      "Direct": 0.1912,
+      "Email": 0.0,
+      "Organic Search": 0.1979,
+      "Paid Search": 0.11,
+      "Paid Social": 0.4025,
+      "Referral": 0.0984,
+      "Conversion": 0.0,
+      "Null": 0.0
+    },
+    "Direct": {
+      "Direct": 0.0,
+      "Email": 0.0,
+      "Organic Search": 0.0,
+      "Paid Search": 0.0,
+      "Paid Social": 0.3746,
+      "Referral": 0.0,
+      "Conversion": 0.2423,
+      "Null": 0.3831
+    },
+    "Email": {
+      "Direct": 0.0,
+      "Email": 0.0,
+      "Organic Search": 0.0,
+      "Paid Search": 0.0,
+      "Paid Social": 0.0,
+      "Referral": 0.0,
+      "Conversion": 1.0,
+      "Null": 0.0
+    },
+    "Organic Search": {
+      "Direct": 0.0364,
+      "Email": 0.0823,
+      "Organic Search": 0.0,
+      "Paid Search": 0.277,
+      "Paid Social": 0.0,
+      "Referral": 0.0433,
+      "Conversion": 0.0,
+      "Null": 0.5609
+    },
+    "Paid Search": {
+      "Direct": 0.1053,
+      "Email": 0.0299,
+      "Organic Search": 0.0,
+      "Paid Search": 0.0355,
+      "Paid Social": 0.0,
+      "Referral": 0.0,
+      "Conversion": 0.0403,
+      "Null": 0.789
+    },
+    "Paid Social": {
+      "Direct": 0.0,
+      "Email": 0.03,
+      "Organic Search": 0.2028,
+      "Paid Search": 0.2249,
+      "Paid Social": 0.0199,
+      "Referral": 0.1773,
+      "Conversion": 0.0,
+      "Null": 0.345
+    },
+    "Referral": {
+      "Direct": 0.0,
+      "Email": 0.0,
+      "Organic Search": 0.0564,
+      "Paid Search": 0.0671,
+      "Paid Social": 0.0,
+      "Referral": 0.0,
+      "Conversion": 0.0,
+      "Null": 0.8765
+    }
+  },
+  "markov_details": {
+    "base_probability": 0.12173333333333333,
+    "transitions_count": 28
+  }
+};
